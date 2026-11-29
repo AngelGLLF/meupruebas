@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melkati | Cafetería - Restobar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7f3eb;
+      --bg-card: #ffffff;
+      --green-dark: #1b3b2b;
+      --green-mid: #2d5a43;
+      --green-soft: #e6efe9;
+      --accent-gold: #b58338;
+      --accent-gold-bg: #fbf4e6;
+      --text-main: #1e2621;
+      --text-muted: #5b6860;
+      --border-light: #e4ded2;
+      --shadow-sm: 0 2px 8px rgba(27, 59, 43, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* ENCABEZADO */
+    header {
+      background: linear-gradient(160deg, var(--green-dark) 0%, #244b37 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 18px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .brand-group {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c8d8ce;
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: #fdfaf3;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e4c58e;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* BARRA DE CONTROLES FIJA */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(247, 243, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 14px 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* PESTAÑAS PRINCIPALES (CAFETERÍA / RESTOBAR) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e9e3d6;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(27, 59, 43, 0.25);
+    }
+
+    /* BUSCADOR */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 36px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--green-mid);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #eee9de;
+      color: var(--text-main);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* CHIPS DE CATEGORÍAS */
+    .cat-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .cat-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      color: var(--text-main);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover,
+    .cat-pill.active {
+      background: var(--green-soft);
+      border-color: var(--green-mid);
+      color: var(--green-dark);
+    }
+
+    /* CONTENIDO DEL MENÚ */
+    main {
+      padding: 16px 14px 0;
+    }
+
+    .schedule-banner {
+      background: var(--accent-gold-bg);
+      border-left: 4px solid var(--accent-gold);
+      color: #6b4b18;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-section {
+      margin-bottom: 28px;
+      scroll-margin-top: 155px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--green-dark);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .section-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--accent-gold-bg);
+      color: #7c561b;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #ecd8b3;
+    }
+
+    .sub-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-mid);
+      margin: 14px 0 8px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.42;
+    }
+
+    .item-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--green-mid);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .item-prices {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--green-dark);
+      background: #f3f7f4;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .price-dual {
+      display: flex;
+      gap: 6px;
+    }
+
+    .price-box {
+      background: #f3f7f4;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 62px;
+    }
+
+    .price-box span {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .price-box strong {
+      font-size: 0.88rem;
+      color: var(--green-dark);
+    }
+
+    .section-footer-note {
+      margin-top: 10px;
+      background: #eef3ef;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 640px) {
+      .items-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .item-card.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand-group">Grupo Contreras</div>
+    <h1>MELKATI</h1>
+    <div class="brand-sub">Cafetería · Restobar · Vivero</div>
+  </header>
+
+  <div class="sticky-nav">
+    <div class="container">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-btn active" data-mode="cafeteria" role="tab" aria-selected="true">☕ Menú Cafetería</button>
+        <button class="mode-btn" data-mode="restobar" role="tab" aria-selected="false">🍔 Menú Restobar</button>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar plato, bebida o ingrediente..." />
+        <button id="clearSearch" class="clear-btn" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <nav class="cat-pills" id="categoryPills" aria-label="Categorías del menú"></nav>
+    </div>
+  </div>
+
+  <main class="container" id="menuContainer"></main>
+
+  <div class="empty-state container" id="emptyState">
+    <p><strong>No encontramos coincidencias</strong></p>
+    <p style="font-size:0.88rem; margin-top:4px;">Prueba buscando otro ingrediente o cambia entre Cafetería y Restobar.
+    </p>
+  </div>
+
+  <footer class="container">
+    <strong>Melkati Cafetería - Restobar</strong><br />
+
+  </footer>
+
+  <script>
+    // 
+    // DATOS DEL MENu
+    // Para actualizar precios o platos
+    // 
+    const MENU_DATA = {
+      cafeteria: {
+        banner: "⏰ Desayunos y Brunch disponibles hasta las 11:30 AM.",
+        sections: [
+          {
+            id: "desayunos",
+            title: "Combos Desayuno",
+            badge: "Hasta las 11:30 AM",
+            items: [
+              {
+                name: "Desayuno Melkati",
+                desc: "Pan de masa madre, huevos rancheros, tocino, palta y ensalada fresca. Incluye 1 jugo de temporada + 1 cappuccino cremoso o americano intenso (frío/caliente).",
+                price: "Bs. 70"
+              },
+              {
+                name: "Desayuno Americano",
+                desc: "Pan de masa madre o croissant, revuelto de huevo, jamón y ensalada fresca. Incluye 1 zumo de naranja + 1 americano (frío/caliente) + fruta de temporada.",
+                price: "Bs. 78"
+              }
+            ]
+          },
+          {
+            id: "croissants",
+            title: "Croissants",
+            items: [
+              {
+                name: "Croissant Jamón y Queso",
+                desc: "Croissant relleno de abundante jamón y queso.",
+                price: "Bs. 35"
+              },
+              {
+                name: "Croissant Dulce de Leche",
+                desc: "Croissant relleno de crema americana, dulce de leche y frutos rojos.",
+                price: "Bs. 35"
+              }
+            ]
+          },
+          {
+            id: "brunch",
+            title: "Brunch",
+            badge: "Hasta las 11:30 AM",
+            items: [
+              {
+                name: "Revuelto de Huevo",
+                desc: "Abundante y suave revuelto de huevo acompañado de pan masa madre, palta y tocino.",
+                price: "Bs. 36"
+              },
+              {
+                name: "Omelette Relleno",
+                desc: "Suave omelette de huevo acompañado de pan masa madre y 2 rellenos a elección: queso cheddar, queso mozzarella, queso criollo, jamón o tocino.",
+                price: "Bs. 38"
+              },
+              {
+                name: "Brunch Fitness",
+                desc: "Claras de huevo revueltas u omelette, pan masa madre, palta, tocino, mix de ensalada fresca y tomates cherry.",
+                price: "Bs. 40"
+              },
+              {
+                name: "Avocado Toast",
+                desc: "Abundante y cremoso revuelto de huevo sobre cama de pan masa madre, queso crema y palta, coronado con tocino crispy y mix de semillas de sésamo.",
+                price: "Bs. 45"
+              },
+              {
+                name: "Huevos Benedictinos",
+                desc: "Huevos pochados sobre pan masa madre y mix de lechugas, bañados en salsa parmesana, coronados con tocino crispy y mix de sésamo.",
+                price: "Bs. 48"
+              }
+            ],
+            footerNote: "Extras Brunch: Jamón, huevo o mozzarella Bs. 3 c/u · Ensalada fresca +Bs. 5"
+          },
+          {
+            id: "paninis",
+            title: "Paninis y Sándwich",
+            items: [
+              {
+                name: "Panini de Jamón y Queso",
+                desc: "Pan ciabatta gratinado con jamón, queso mozzarella y queso crema.",
+                price: "Bs. 35"
+              },
+              {
+                name: "Panini Caprese",
+                desc: "120 g de pollo salteado con pesto de albahaca, tomates cherry salteados, queso mozzarella y salsa parmesano.",
+                price: "Bs. 42"
+              },
+              {
+                name: "Panini Clásico de Pollo",
+                desc: "120 g de pollo salteado con mix de cebolla caramelizada y champiñones, gratinado con queso mozzarella.",
+                price: "Bs. 42"
+              },
+              {
+                name: "Panini Clásico de Carne",
+                desc: "120 g de carne de res salteada con mix de cebolla caramelizada y champiñones, gratinada con queso mozzarella.",
+                price: "Bs. 45"
+              },
+              {
+                name: "Club Sándwich",
+                desc: "Pan de miga, lechuga morada, tomates deshidratados, pollo desmenuzado con salsa tártara, tocino crispy y tortilla de huevo. Acompañado con papas a la francesa.",
+                price: "Bs. 70"
+              }
+            ],
+            footerNote: "Agrega papas fritas a tu panini por +Bs. 10"
+          },
+          {
+            id: "masitas",
+            title: "Masitas Típicas",
+            items: [
+              { name: "Cuñapé", price: "Bs. 8" },
+              { name: "Empanada de Queso", price: "Bs. 10" },
+              { name: "Empanada de Carne", price: "Bs. 10" },
+              { name: "Empanada de Pollo", price: "Bs. 10" },
+              {
+                name: "Empanada de Carne de Keperí",
+                desc: "Rellena con carne de keperí al horno.",
+                price: "Bs. 12"
+              },
+              { name: "Sonso", price: "Bs. 18" }
+            ]
+          },
+          {
+            id: "postres",
+            title: "Postres",
+            items: [
+              {
+                name: "Pannacotta Mini",
+                desc: "Infusión de crema de leche, chocolate blanco, vainilla y especias; un clásico italiano.",
+                price: "Bs. 14"
+              },
+              {
+                name: "Flan Tradicional",
+                desc: "Suave y cremoso flan tradicional bañado con caramelo y crema montada.",
+                price: "Bs. 18"
+              },
+              {
+                name: "Tres Leches",
+                desc: "Suave bizcocho de vainilla humedecido en salsa tres leches de la casa, coronado con crema batida y canela en polvo.",
+                price: "Bs. 20"
+              },
+              {
+                name: "Affogato",
+                desc: "Helado de vainilla o crema americana con un espresso de café intenso, bañado con salsa de chocolate.",
+                price: "Bs. 30"
+              },
+              {
+                name: "Tiramisú de Café",
+                desc: "Galletas de vainilla bañadas en preparado de café intenso de la casa, capas de mix de cremas, coronado con chocolate rallado y granos de café.",
+                price: "Bs. 32"
+              },
+              {
+                name: "Brownie con Helado",
+                desc: "Húmedo brownie caliente acompañado de helado, crema y salsa de chocolate.",
+                price: "Bs. 36"
+              }
+            ]
+          },
+          {
+            id: "cafe",
+            title: "Cafetería",
+            groups: [
+              {
+                subtitle: "Café Corto",
+                items: [
+                  { name: "Espresso Doble", price: "Bs. 16" },
+                  { name: "Macchiato", price: "Bs. 18" },
+                  { name: "Cortado", price: "Bs. 18" },
+                  { name: "Flat White", price: "Bs. 25" }
+                ]
+              },
+              {
+                subtitle: "Café Mediano y Calientes",
+                items: [
+                  { name: "Americano", price: "Bs. 20" },
+                  { name: "Cappuccino", note: "+Bs. 4 con crema", price: "Bs. 25" },
+                  { name: "Chocolate Caliente", price: "Bs. 28" },
+                  { name: "Mocaccino", price: "Bs. 30" },
+                  {
+                    name: "Cappuccinos Saborizados",
+                    desc: "Sabores a elección: vainilla, caramelo o avellana.",
+                    price: "Bs. 30"
+                  },
+                  { name: "Matcha Latte", price: "Bs. 32" },
+                  {
+                    name: "Submarino",
+                    desc: "Leche texturizada caliente y chocolate en barra.",
+                    price: "Bs. 32"
+                  }
+                ]
+              },
+              {
+                subtitle: "Café Frío",
+                items: [
+                  { name: "Americano Frío", price: "Bs. 22" },
+                  {
+                    name: "Latte Frío",
+                    note: "Saborizado con avellana, caramelo o vainilla +Bs. 5",
+                    price: "Bs. 25"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "jugos-te",
+            title: "De la Casa y Té en Hebras",
+            groups: [
+              {
+                subtitle: "Limonadas y Jugos Naturales",
+                items: [
+                  {
+                    name: "Limonada de Melkati",
+                    desc: "Limón, leche y leche condensada.",
+                    price: "Bs. 28"
+                  },
+                  {
+                    name: "Limonada de Coco",
+                    desc: "Limón, coco y leche.",
+                    price: "Bs. 30"
+                  },
+                  { name: "Zumo de Naranja", price: "Bs. 26" },
+                  { name: "Limonada Clásica", vaso: "Bs. 20", jarra: "Bs. 40" },
+                  { name: "Jugo de Papaya", note: "+Bs. 5 con leche", vaso: "Bs. 22", jarra: "Bs. 40" },
+                  { name: "Jugo de Maracuyá", note: "+Bs. 5 con leche", vaso: "Bs. 22", jarra: "Bs. 45" },
+                  { name: "Jugo de Frutilla", note: "+Bs. 5 con leche", vaso: "Bs. 22", jarra: "Bs. 45" },
+                  { name: "Jugo de Coco", vaso: "Bs. 22", jarra: "Bs. 45" },
+                  { name: "Jugo de Piña", vaso: "Bs. 22", jarra: "Bs. 45" },
+                  { name: "Jugo de Durazno", note: "+Bs. 5 con leche", vaso: "Bs. 25", jarra: "Bs. 48" },
+                  { name: "Jugo de Achachairú", vaso: "Bs. 25", jarra: "Bs. 50" }
+                ]
+              },
+              {
+                subtitle: "Té en Hebras",
+                items: [
+                  { name: "Té de Canela", price: "Bs. 14" },
+                  { name: "Té de Manzanilla", price: "Bs. 15" },
+                  { name: "Té Negro", price: "Bs. 18" },
+                  { name: "Té Rojo", price: "Bs. 18" },
+                  { name: "Ice Tea", price: "Bs. 25" },
+                  { name: "Té de Frutos Rojos", price: "Bs. 28" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "frappes-gaseosas",
+            title: "Frappés y Gaseosas",
+            groups: [
+              {
+                subtitle: "Frappés y Milkshakes",
+                items: [
+                  {
+                    name: "Frappuccino",
+                    desc: "Espresso, leche, jalea de chocolate y crema de vainilla.",
+                    price: "Bs. 30"
+                  },
+                  {
+                    name: "Chocofrappé",
+                    desc: "Cacao, leche, jalea de chocolate y crema.",
+                    price: "Bs. 35"
+                  },
+                  {
+                    name: "Frutos del Bosque",
+                    desc: "Frutilla, jarabe de mora, albahaca y crema de leche.",
+                    price: "Bs. 36"
+                  },
+                  {
+                    name: "Milkshake de Vainilla",
+                    desc: "Helado de vainilla, crema de leche, leche condensada y jarabe de vainilla.",
+                    price: "Bs. 40"
+                  }
+                ]
+              },
+              {
+                subtitle: "Agua y Gaseosas (500 ml)",
+                items: [
+                  { name: "Agua sin Gas (500 ml)", price: "Bs. 12" },
+                  { name: "Agua con Gas (500 ml)", price: "Bs. 15" },
+                  { name: "Coca-Cola (500 ml)", price: "Bs. 15" },
+                  { name: "Coca-Cola Light (500 ml)", price: "Bs. 15" },
+                  { name: "Sprite (500 ml)", price: "Bs. 15" }
+                ]
+              }
+            ],
+            footerNote: "Extra para bebidas: Zumo de limón +Bs. 3"
+          }
+        ]
+      },
+
+      restobar: {
+        banner: "🕒 Cocina Restobar (Hamburguesas, Picadas y Tablitas) disponible a partir de las 15:00 PM.",
+        sections: [
+          {
+            id: "hamburguesas",
+            title: "Hamburguesas",
+            badge: "Desde las 15:00 PM",
+            items: [
+              {
+                name: "Hamburguesa Clásica",
+                desc: "Pan artesanal, lechuga, tomate, medallón de carne de 150 g, queso mozzarella y salsa americana. Acompañada con papas rústicas.",
+                price: "Bs. 55"
+              },
+              {
+                name: "Hamburguesa Cheeseburger",
+                desc: "Pan artesanal, tomate, pepinillos, medallón de carne de 150 g, abundante queso cheddar, tocino laminado crocante y salsa americana. Acompañada con papas rústicas.",
+                price: "Bs. 60"
+              },
+              {
+                name: "Hamburguesa en Salsa de Champiñones",
+                desc: "Pan artesanal, medallón de carne de 150 g, lechuga, tomate, queso mozzarella, tocino crocante en lámina y salsa de champiñones de la casa. Acompañada con papas rústicas.",
+                price: "Bs. 65"
+              }
+            ]
+          },
+          {
+            id: "picadas",
+            title: "Picadas",
+            badge: "Desde las 15:00 PM",
+            items: [
+              {
+                name: "Alitas (6 Unidades)",
+                desc: "Salsas a elección: miel y mostaza, picante o BBQ. Pídelas bañadas o con salsa aparte.",
+                price: "Bs. 50"
+              },
+              {
+                name: "Alitas (12 Unidades)",
+                desc: "Salsas a elección: miel y mostaza, picante o BBQ. Pídelas bañadas o con salsa aparte.",
+                price: "Bs. 80"
+              }
+            ],
+            footerNote: "Porción de salsa extra +Bs. 6"
+          },
+          {
+            id: "tablitas",
+            title: "Tablitas",
+            badge: "Desde las 15:00 PM",
+            items: [
+              {
+                name: "Milanesa Picada (Pollo / Carne / Mixto)",
+                desc: "Milanesa crocante de res, pollo o mixta, acompañada de papas a la francesa y 2 salsas de la casa.",
+                price: "Bs. 90"
+              },
+              {
+                name: "Picaña de Punta de S",
+                desc: "300 g de carne acompañada con papas rústicas o yuca frita y verduras salteadas.",
+                price: "Bs. 100"
+              },
+              {
+                name: "Bife de Chorizo",
+                desc: "300 g de carne acompañada con papas rústicas o yuca frita y verduras salteadas.",
+                price: "Bs. 100"
+              },
+              {
+                name: "Tablita Mixta (2 Personas)",
+                desc: "Punta de S (300 g), bife de chorizo (300 g) y 2 chorizos artesanales, acompañados de yuca frita, papa rústica, chimichurri y salsas de la casa.",
+                price: "Bs. 200"
+              }
+            ]
+          },
+          {
+            id: "cocteles-clasicos",
+            title: "Cócteles Clásicos",
+            items: [
+              {
+                name: "Caipiriña",
+                desc: "Cachaça, limón y azúcar. Sabores a elección: limón, frutos rojos o maracuyá.",
+                price: "Bs. 30"
+              },
+              {
+                name: "Mojito",
+                desc: "Ron, menta fresca, jarabe simple y agua con gas.",
+                price: "Bs. 40"
+              },
+              {
+                name: "Daiquiri Clásico (Frozen)",
+                desc: "Ron blanco Havana y zumo de limón.",
+                note: "Sabores de temporada +Bs. 8",
+                price: "Bs. 40"
+              },
+              {
+                name: "Garden Tonic",
+                desc: "Gin Beefeater, mora, frutilla, limón y agua tónica.",
+                price: "Bs. 40"
+              },
+              {
+                name: "Tinto de Verano",
+                desc: "Zumo de limón, vino tinto, soda de limón y licor de casis.",
+                price: "Bs. 40"
+              },
+              {
+                name: "Piña Colada (Frozen)",
+                desc: "Ron blanco, piña, leche evaporada, coco y azúcar.",
+                price: "Bs. 45"
+              },
+              {
+                name: "Sex on the Beach",
+                desc: "Zumo de naranja, ron blanco, zumo de limón y un toque de granadina.",
+                price: "Bs. 45"
+              },
+              {
+                name: "Negroni",
+                desc: "Gin Beefeater, vermouth rosso y Campari.",
+                price: "Bs. 50"
+              },
+              {
+                name: "Carajillo",
+                desc: "Licor 43 y doble espresso.",
+                price: "Bs. 50"
+              }
+            ]
+          },
+          {
+            id: "cocteles-autor",
+            title: "Coctelería de Autor",
+            items: [
+              {
+                name: "Flor de Saúco",
+                desc: "Clara de huevo, jarabe de jamaica, jarabe de frutos rojos, zumo de limón y gin Beefeater.",
+                price: "Bs. 35"
+              },
+              {
+                name: "Gin Basil Smash",
+                desc: "Gin Beefeater, albahaca fresca, limón y aceite de albahaca.",
+                price: "Bs. 35"
+              },
+              {
+                name: "Gin Tonic",
+                desc: "Gin Beefeater, agua tónica y rodajas de limón.",
+                price: "Bs. 40"
+              },
+              {
+                name: "Gin Tonic de Frutos Rojos",
+                desc: "Gin Beefeater, agua tónica y jarabe de frutos rojos.",
+                price: "Bs. 45"
+              }
+            ]
+          },
+          {
+            id: "cervezas",
+            title: "Cervezas y Bebidas",
+            items: [
+              { name: "Bendita Lemon (355 ml)", price: "Bs. 18" },
+              { name: "Bendita Pils (310 ml)", price: "Bs. 20" },
+              { name: "Bendita IPA (350 ml)", price: "Bs. 20" },
+              { name: "Cerveza Huari Miel Botellín (300 ml)", price: "Bs. 20" },
+              { name: "Cerveza Huari Lager Botellín (300 ml)", price: "Bs. 20" },
+              { name: "Cerveza Corona (330 ml)", price: "Bs. 25" },
+              { name: "Cerveza Golden", price: "Bs. 25" },
+              { name: "Cerveza Paceña (710 ml)", price: "Bs. 30" },
+              { name: "Cerveza Huari Botella (620 ml)", price: "Bs. 35" }
+            ]
+          }
+        ]
+      }
+    };
+
+    // 
+    // RENDERIZADO Y BÚSQUEDA
+    // 
+    let currentMode = "cafeteria";
+    let searchQuery = "";
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const categoryPillsEl = document.getElementById("categoryPills");
+    const menuContainerEl = document.getElementById("menuContainer");
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchEl = document.getElementById("clearSearch");
+    const emptyStateEl = document.getElementById("emptyState");
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function createItemCard(item) {
+      const card = document.createElement("article");
+      card.className = "item-card";
+
+      const info = document.createElement("div");
+      info.className = "item-info";
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "item-name";
+      nameEl.textContent = item.name;
+      info.appendChild(nameEl);
+
+      if (item.desc) {
+        const descEl = document.createElement("div");
+        descEl.className = "item-desc";
+        descEl.textContent = item.desc;
+        info.appendChild(descEl);
+      }
+
+      if (item.note) {
+        const noteEl = document.createElement("span");
+        noteEl.className = "item-note";
+        noteEl.textContent = item.note;
+        info.appendChild(noteEl);
+      }
+
+      const prices = document.createElement("div");
+      prices.className = "item-prices";
+
+      if (item.vaso && item.jarra) {
+        prices.innerHTML = `
+          <div class="price-dual">
+            <div class="price-box"><span>Vaso</span><strong>${item.vaso}</strong></div>
+            <div class="price-box"><span>Jarra</span><strong>${item.jarra}</strong></div>
+          </div>
+        `;
+      } else if (item.price) {
+        const tag = document.createElement("div");
+        tag.className = "price-tag";
+        tag.textContent = item.price;
+        prices.appendChild(tag);
+      }
+
+      card.appendChild(info);
+      card.appendChild(prices);
+      return card;
+    }
+
+    function renderMenu() {
+      const modeData = MENU_DATA[currentMode];
+      const normQuery = normalizeText(searchQuery.trim());
+
+      categoryPillsEl.innerHTML = "";
+      menuContainerEl.innerHTML = "";
+
+      if (modeData.banner) {
+        const banner = document.createElement("div");
+        banner.className = "schedule-banner";
+        banner.textContent = modeData.banner;
+        menuContainerEl.appendChild(banner);
+      }
+
+      let visibleSectionsCount = 0;
+
+      modeData.sections.forEach((section) => {
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "menu-section";
+        sectionEl.id = `sec-${section.id}`;
+
+        const headerEl = document.createElement("div");
+        headerEl.className = "section-header";
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "section-title";
+        titleEl.textContent = section.title;
+        headerEl.appendChild(titleEl);
+
+        if (section.badge) {
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "section-badge";
+          badgeEl.textContent = section.badge;
+          headerEl.appendChild(badgeEl);
+        }
+
+        sectionEl.appendChild(headerEl);
+
+        let sectionHasMatches = false;
+
+        if (section.items) {
+          const filtered = section.items.filter((it) => {
+            if (!normQuery) return true;
+            const blob = normalizeText(`${it.name} ${it.desc || ""} ${it.note || ""} ${section.title}`);
+            return blob.includes(normQuery);
+          });
+
+          if (filtered.length > 0) {
+            sectionHasMatches = true;
+            const grid = document.createElement("div");
+            grid.className = "items-grid";
+            filtered.forEach((it) => grid.appendChild(createItemCard(it)));
+            sectionEl.appendChild(grid);
+          }
+        }
+
+        if (section.groups) {
+          section.groups.forEach((group) => {
+            const filtered = group.items.filter((it) => {
+              if (!normQuery) return true;
+              const blob = normalizeText(`${it.name} ${it.desc || ""} ${it.note || ""} ${group.subtitle} ${section.title}`);
+              return blob.includes(normQuery);
+            });
+
+            if (filtered.length > 0) {
+              sectionHasMatches = true;
+              const subTitle = document.createElement("h3");
+              subTitle.className = "sub-group-title";
+              subTitle.textContent = group.subtitle;
+              sectionEl.appendChild(subTitle);
+
+              const grid = document.createElement("div");
+              grid.className = "items-grid";
+              filtered.forEach((it) => grid.appendChild(createItemCard(it)));
+              sectionEl.appendChild(grid);
+            }
+          });
+        }
+
+        if (sectionHasMatches) {
+          visibleSectionsCount++;
+
+          if (section.footerNote) {
+            const foot = document.createElement("div");
+            foot.className = "section-footer-note";
+            foot.textContent = section.footerNote;
+            sectionEl.appendChild(foot);
+          }
+
+          menuContainerEl.appendChild(sectionEl);
+
+          const pill = document.createElement("a");
+          pill.className = "cat-pill";
+          pill.href = `#sec-${section.id}`;
+          pill.textContent = section.title;
+          categoryPillsEl.appendChild(pill);
+        }
+      });
+
+      emptyStateEl.style.display = visibleSectionsCount === 0 ? "block" : "none";
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        currentMode = btn.dataset.mode;
+        renderMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchEl.style.display = searchQuery ? "block" : "none";
+      renderMenu();
+    });
+
+    clearSearchEl.addEventListener("click", () => {
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchEl.style.display = "none";
+      renderMenu();
+      searchInputEl.focus();
+    });
+
+    renderMenu();
+  </script>
+</body>
+
+</html>
