@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melkati | Cafetería - Restobar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7f3eb;
+      --bg-card: #ffffff;
+      --green-dark: #1b3b2b;
+      --green-mid: #2d5a43;
+      --green-soft: #e6efe9;
+      --accent-gold: #b58338;
+      --accent-gold-bg: #fbf4e6;
+      --text-main: #1e2621;
+      --text-muted: #5b6860;
+      --border-light: #e4ded2;
+      --shadow-sm: 0 2px 8px rgba(27, 59, 43, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(160deg, var(--green-dark) 0%, #244b37 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 18px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .brand-group {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c8d8ce;
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: #fdfaf3;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e4c58e;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(247, 243, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 14px 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e9e3d6;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(27, 59, 43, 0.25);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 36px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--green-mid);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #eee9de;
+      color: var(--text-main);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .cat-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      color: var(--text-main);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover,
+    .cat-pill.active {
+      background: var(--green-soft);
+      border-color: var(--green-mid);
+      color: var(--green-dark);
+    }
+
+    main {
+      padding: 16px 14px 0;
+    }
+
+    .schedule-banner {
+      background: var(--accent-gold-bg);
+      border-left: 4px solid var(--accent-gold);
+      color: #6b4b18;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-section {
+      margin-bottom: 28px;
+      scroll-margin-top: 155px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--green-dark);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .section-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--accent-gold-bg);
+      color: #7c561b;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #ecd8b3;
+    }
+
+    .sub-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-mid);
+      margin: 14px 0 8px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.42;
+    }
+
+    .item-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--green-mid);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .item-prices {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--green-dark);
+      background: #f3f7f4;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .price-dual {
+      display: flex;
+      gap: 6px;
+    }
+
+    .price-box {
+      background: #f3f7f4;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 62px;
+    }
+
+    .price-box span {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .price-box strong {
+      font-size: 0.88rem;
+      color: var(--green-dark);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 640px) {
+      .items-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand-group">Grupo Contreras</div>
+    <h1>MELKATI</h1>
+    <div class="brand-sub">Cafetería · Restobar · Vivero</div>
+  </header>
+
+  <div class="sticky-nav">
+    <div class="container">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-btn active" data-mode="cafeteria" role="tab" aria-selected="true">☕ Menú Cafetería</button>
+        <button class="mode-btn" data-mode="restobar" role="tab" aria-selected="false">🍔 Menú Restobar</button>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar plato, bebida o ingrediente..." />
+        <button id="clearSearch" class="clear-btn" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <nav class="cat-pills" id="categoryPills" aria-label="Categorías del menú"></nav>
+    </div>
+  </div>
+
+  <main class="container" id="menuContainer"></main>
+
+  <div class="empty-state container" id="emptyState">
+    <p><strong>No encontramos coincidencias</strong></p>
+    <p style="font-size:0.88rem; margin-top:4px;">Prueba buscando otro ingrediente o cambia entre Cafetería y Restobar.
+    </p>
+  </div>
+
+  <footer class="container">
+    <strong>Melkati Cafetería - Restobar</strong><br />
+
+  </footer>
+
+  <script>
+    // Enlace Csv publicado
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRuRP0gDN75w8FZbC4yBWldAFZesji3aWOBDW6Ctteb-wkqKG5RdcH4vXzFgEHszXJ8M8mtFjy8vTC0/pub?output=csv";
+
+    const DEFAULT_MENU = {
+      cafeteria: {
+        banner: "⏰ Desayunos y Brunch disponibles hasta las 11:30 AM.",
+        sections: []
+      },
+      restobar: {
+        banner: "🕒 Cocina Restobar (Hamburguesas, Picadas y Tablitas) disponible a partir de las 15:00 PM.",
+        sections: []
+      }
+    };
+
+    const SECTION_BADGES = {
+      "Combos Desayuno": "Hasta las 11:30 AM",
+      "Brunch": "Hasta las 11:30 AM",
+      "Hamburguesas": "Desde las 15:00 PM",
+      "Picadas": "Desde las 15:00 PM",
+      "Tablitas": "Desde las 15:00 PM"
+    };
+
+    let MENU_DATA = structuredClone(DEFAULT_MENU);
+    let currentMode = "cafeteria";
+    let searchQuery = "";
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const categoryPillsEl = document.getElementById("categoryPills");
+    const menuContainerEl = document.getElementById("menuContainer");
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchEl = document.getElementById("clearSearch");
+    const emptyStateEl = document.getElementById("emptyState");
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function slugify(str) {
+      return normalizeText(str).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    // Parser CSV compatible con comillas y saltos de línea dentro de celdas
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\n") {
+            row.push(cell.replace(/\r$/, ""));
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += ch;
+          }
+        }
+      }
+
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.replace(/\r$/, ""));
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function rowsToMenuData(rows) {
+      if (!rows || rows.length < 2) return structuredClone(DEFAULT_MENU);
+
+      const headers = rows[0].map((h) => normalizeText(h).trim());
+      const idx = (name) => headers.indexOf(name);
+
+      const iMenu = idx("menu");
+      const iCat = idx("categoria");
+      const iSub = idx("subcategoria");
+      const iName = idx("nombre del plato");
+      const iDesc = idx("descripcion");
+      const iPrice = idx("precio");
+      const iVaso = idx("precio vaso");
+      const iJarra = idx("precio jarra");
+      const iNote = idx("extras");
+      const iDisp = idx("disponible");
+
+      const built = structuredClone(DEFAULT_MENU);
+      const mapByMode = {
+        cafeteria: new Map(),
+        restobar: new Map()
+      };
+
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const menuKey = normalizeText(cols[iMenu] || "cafeteria").trim();
+        if (menuKey !== "cafeteria" && menuKey !== "restobar") continue;
+
+        const disp = normalizeText(cols[iDisp] || "si").trim();
+        if (disp === "no" || disp === "false" || disp === "0") continue;
+
+        const nombre = (cols[iName] || "").trim();
+        if (!nombre) continue;
+
+        const categoria = (cols[iCat] || "General").trim();
+        const subcategoria = (cols[iSub] || "").trim();
+
+        const item = {
+          name: nombre,
+          desc: (cols[iDesc] || "").trim(),
+          price: (cols[iPrice] || "").trim(),
+          vaso: (cols[iVaso] || "").trim(),
+          jarra: (cols[iJarra] || "").trim(),
+          note: (cols[iNote] || "").trim()
+        };
+
+        const modeMap = mapByMode[menuKey];
+        if (!modeMap.has(categoria)) {
+          modeMap.set(categoria, {
+            id: slugify(`${menuKey}-${categoria}`),
+            title: categoria,
+            badge: SECTION_BADGES[categoria] || "",
+            directItems: [],
+            groupMap: new Map()
+          });
+        }
+
+        const secObj = modeMap.get(categoria);
+        if (subcategoria) {
+          if (!secObj.groupMap.has(subcategoria)) {
+            secObj.groupMap.set(subcategoria, []);
+          }
+          secObj.groupMap.get(subcategoria).push(item);
+        } else {
+          secObj.directItems.push(item);
+        }
+      }
+
+      ["cafeteria", "restobar"].forEach((modeKey) => {
+        built[modeKey].sections = Array.from(mapByMode[modeKey].values()).map((sec) => {
+          const out = {
+            id: sec.id,
+            title: sec.title,
+            badge: sec.badge
+          };
+          if (sec.directItems.length > 0) {
+            out.items = sec.directItems;
+          }
+          if (sec.groupMap.size > 0) {
+            out.groups = Array.from(sec.groupMap.entries()).map(([subtitle, items]) => ({
+              subtitle,
+              items
+            }));
+          }
+          return out;
+        });
+      });
+
+      return built;
+    }
+
+    function createItemCard(item) {
+      const card = document.createElement("article");
+      card.className = "item-card";
+
+      const info = document.createElement("div");
+      info.className = "item-info";
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "item-name";
+      nameEl.textContent = item.name;
+      info.appendChild(nameEl);
+
+      if (item.desc) {
+        const descEl = document.createElement("div");
+        descEl.className = "item-desc";
+        descEl.textContent = item.desc;
+        info.appendChild(descEl);
+      }
+
+      if (item.note) {
+        const noteEl = document.createElement("span");
+        noteEl.className = "item-note";
+        noteEl.textContent = item.note;
+        info.appendChild(noteEl);
+      }
+
+      const prices = document.createElement("div");
+      prices.className = "item-prices";
+
+      if (item.vaso && item.jarra) {
+        prices.innerHTML = `
+          <div class="price-dual">
+            <div class="price-box"><span>Vaso</span><strong>${item.vaso}</strong></div>
+            <div class="price-box"><span>Jarra</span><strong>${item.jarra}</strong></div>
+          </div>
+        `;
+      } else if (item.price) {
+        const tag = document.createElement("div");
+        tag.className = "price-tag";
+        tag.textContent = item.price;
+        prices.appendChild(tag);
+      }
+
+      card.appendChild(info);
+      card.appendChild(prices);
+      return card;
+    }
+
+    function renderMenu() {
+      const modeData = MENU_DATA[currentMode];
+      const normQuery = normalizeText(searchQuery.trim());
+
+      categoryPillsEl.innerHTML = "";
+      menuContainerEl.innerHTML = "";
+
+      if (modeData.banner) {
+        const banner = document.createElement("div");
+        banner.className = "schedule-banner";
+        banner.textContent = modeData.banner;
+        menuContainerEl.appendChild(banner);
+      }
+
+      let visibleSectionsCount = 0;
+
+      modeData.sections.forEach((section) => {
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "menu-section";
+        sectionEl.id = `sec-${section.id}`;
+
+        const headerEl = document.createElement("div");
+        headerEl.className = "section-header";
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "section-title";
+        titleEl.textContent = section.title;
+        headerEl.appendChild(titleEl);
+
+        if (section.badge) {
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "section-badge";
+          badgeEl.textContent = section.badge;
+          headerEl.appendChild(badgeEl);
+        }
+
+        sectionEl.appendChild(headerEl);
+
+        let sectionHasMatches = false;
+
+        if (section.items) {
+          const filtered = section.items.filter((it) => {
+            if (!normQuery) return true;
+            const blob = normalizeText(`${it.name} ${it.desc || ""} ${it.note || ""} ${section.title}`);
+            return blob.includes(normQuery);
+          });
+
+          if (filtered.length > 0) {
+            sectionHasMatches = true;
+            const grid = document.createElement("div");
+            grid.className = "items-grid";
+            filtered.forEach((it) => grid.appendChild(createItemCard(it)));
+            sectionEl.appendChild(grid);
+          }
+        }
+
+        if (section.groups) {
+          section.groups.forEach((group) => {
+            const filtered = group.items.filter((it) => {
+              if (!normQuery) return true;
+              const blob = normalizeText(`${it.name} ${it.desc || ""} ${it.note || ""} ${group.subtitle} ${section.title}`);
+              return blob.includes(normQuery);
+            });
+
+            if (filtered.length > 0) {
+              sectionHasMatches = true;
+              const subTitle = document.createElement("h3");
+              subTitle.className = "sub-group-title";
+              subTitle.textContent = group.subtitle;
+              sectionEl.appendChild(subTitle);
+
+              const grid = document.createElement("div");
+              grid.className = "items-grid";
+              filtered.forEach((it) => grid.appendChild(createItemCard(it)));
+              sectionEl.appendChild(grid);
+            }
+          });
+        }
+
+        if (sectionHasMatches) {
+          visibleSectionsCount++;
+          menuContainerEl.appendChild(sectionEl);
+
+          const pill = document.createElement("a");
+          pill.className = "cat-pill";
+          pill.href = `#sec-${section.id}`;
+          pill.textContent = section.title;
+          categoryPillsEl.appendChild(pill);
+        }
+      });
+
+      emptyStateEl.style.display = visibleSectionsCount === 0 ? "block" : "none";
+    }
+
+    async function loadFromSheet() {
+      if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("PEGA_AQUI_TU_ENLACE_CSV")) {
+        renderMenu();
+        return;
+      }
+      try {
+        const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${SHEET_CSV_URL}${sep}_t=${Date.now()}`);
+        if (!res.ok) throw new Error("No se pudo leer la hoja");
+        const csvText = await res.text();
+        MENU_DATA = rowsToMenuData(parseCSV(csvText));
+        renderMenu();
+      } catch (err) {
+        console.warn("Error cargando Google Sheets:", err);
+        renderMenu();
+      }
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        currentMode = btn.dataset.mode;
+        renderMenu();
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchEl.style.display = searchQuery ? "block" : "none";
+      renderMenu();
+    });
+
+    clearSearchEl.addEventListener("click", () => {
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchEl.style.display = "none";
+      renderMenu();
+      searchInputEl.focus();
+    });
+
+    loadFromSheet();
+  </script>
+</body>
+
+</html>
